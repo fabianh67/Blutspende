@@ -96,15 +96,15 @@ if (window.location.pathname.endsWith("settings.html")) {
 
 bgColor();
 function bgColor() {
-	const collection = document.getElementsByClassName("background");
-	for (let i = 0; i < collection.length; i++) {
-		collection[i].style.backgroundColor = localStorage.bgColor;
+	const bgElements = document.getElementsByClassName("background");
+	for (let i = 0; i < bgElements.length; i++) {
+		bgElements[i].style.backgroundColor = localStorage.bgColor;
 	}
 }
 
 if (window.location.pathname.endsWith("timer.html")) {
 
-	window.onbeforeunload = () => "";
+	setInterval(checkActive, 100);
 
 	document.getElementById("s0").addEventListener("click", function () {
 		stuhl(0)
@@ -240,6 +240,33 @@ if (window.location.pathname.endsWith("timer.html")) {
 
 	clock();
 	setInterval(clock, 1000)
+}
+
+function checkActive() {
+	let active = false
+
+	for (let i = 0; i < state_b.length; i++) {
+		if (state_b[i] != 0) {
+			active = true
+		}
+	}
+	for (let i = 0; i < state_bs.length; i++) {
+		if (state_bs[i] != 0) {
+			active = true
+		}
+	}
+	for (let i = 0; i < state_s.length; i++) {
+		if (state_s[i] != 0) {
+			active = true
+		}
+	}
+
+	if (active) {
+		window.onbeforeunload = () => "";
+	}
+	else {
+		window.onbeforeunload = null
+	}
 }
 
 function clock() {
